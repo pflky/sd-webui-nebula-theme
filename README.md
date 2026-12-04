@@ -14,7 +14,7 @@ chip under the prompt box instead of leaving you to edit the raw tag:
 - Strength: up / down arrows or type a value
 - Raw tags in the prompt field are synced with chips. Removing a tag removes the chip. Removing a chip removes the tag. 
 
-## Full minimalism fullscreen image viewer
+## Full minimalist fullscreen image viewer
 
 Clicking a generated image makes it fullscreen on a black background, no visible controls or buttons. Click the image or press esc to exit fullscreen like normal behavior.
 
