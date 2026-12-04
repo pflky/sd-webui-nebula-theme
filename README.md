@@ -17,7 +17,7 @@ chip under the prompt box instead of leaving you to edit the raw tag:
 
 ## Other Notes
 
-On top of the general theming, there are various small UI changes, including a full black background when using the fullscreen viewer by clicking on a generated image. Some elements are hidden altogether, such as the top bar for the fullscreen viewer, the download and clear button in the top right of the gallery, and a taller default positive prompt box.
+On top of the general theming, there are various small UI changes, including a full black background when using the fullscreen viewer by clicking on a generated image. Some elements are hidden altogether, such as the top bar for the fullscreen viewer, the download and clear button in the top right of the gallery, and a taller default positive prompt box. In my own personal version I remove even more elements such at the prompt display below the gallery and all the buttons below the gallery, but I didn't add that to the theme since that is largely personal choice.
 
 Single prompt box is shown in screenshot, but that's not part of the theme, that is just a personal custom setting in the Forge Neo config to disable the visibility of the negative prompt box (which you can do yourself very easily). Other potential visual differences like which tabs are visible are also just custom Forge settings, rather than part of the theme itself. 
 
