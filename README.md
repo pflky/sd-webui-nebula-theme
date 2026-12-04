@@ -16,7 +16,7 @@ chip under the prompt box instead of leaving you to edit the raw tag:
 
 ## Full minimalist fullscreen image viewer
 
-Clicking a generated image makes it fullscreen on a black background, no visible controls or buttons. Click the image or press esc to exit fullscreen like normal behavior.
+Clicking a generated image makes it fullscreen on a black background, no visible controls or buttons. Clicking the image or pressing esc exits fullscreen (same as stock behavior).
 
 ## Other Notes
 
