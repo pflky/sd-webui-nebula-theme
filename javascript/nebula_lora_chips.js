@@ -6,7 +6,7 @@
   "use strict";
 
   var LORA_RE = /<lora:([^:>]+)(?::([0-9]*\.?[0-9]+))?>/gi;
-  var STEP = 0.05;
+  var STEP = 0.1;
   var SYNCING = { txt2img: false, img2img: false };
 
   function $(sel, root) {
