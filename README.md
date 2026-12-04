@@ -21,7 +21,7 @@ On top of the general theming, there are various small UI changes, including a f
 
 Single prompt box is shown in screenshot, but that's not part of the theme, that is just a personal custom setting in the Forge Neo config to disable the visibility of the negative prompt box (which you can do yourself very easily). 
 
-Theme should not be version dependent, so it should generally work with past, present, and future versions of Forge Neo without any updates. 
+This theme should not be version dependent, so it should generally work with past, present, and future versions of Forge Neo without any updates. 
 
 ## Install
 
