@@ -3,7 +3,7 @@
 
 # Nebula Theme for Forge Neo
 
-Deep space dark + cyan accents, with structural polish. The UI has been personalized to minimize distractions. 
+Deep space dark + cyan accents, with structural polish.
 
 
 ## LoRA chips
