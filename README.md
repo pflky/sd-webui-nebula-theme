@@ -32,3 +32,8 @@ This theme is generally not version dependent, so it should work with past, pres
 1. Disable other theme extensions.
 2. Extract into `extensions/`.
 3. Restart UI and hard-refresh (Ctrl+F5).
+
+## Recommended Extensions to pair with this theme
+
+https://github.com/gutris1/sd-simple-dimension-preset
+https://github.com/Panchovix/sd_forge_neo_extra_samplers
