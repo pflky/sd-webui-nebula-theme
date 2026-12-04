@@ -1,7 +1,9 @@
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/8472b3bc-559e-4317-b7f3-39bfb8cba745" />
+
+
 # Nebula Theme for Forge Neo
 
-Deep space dark + cyan accents, with structural polish from extended use.
-
+Deep space dark + cyan accents, with structural polish.
 ## LoRA chips
 
 When a LoRA is added to the prompt (`<lora:name:weight>`), Nebula shows it as a
