@@ -26,6 +26,8 @@ Negative prompt box is not shown in screenshot, but that's not part of the theme
 
 This theme is generally not version dependent, so it should work with past, present, and future versions of Forge Neo without any issue.
 
+While this theme is being released publicly for anyone to use, it is simply just a theme I created for myself.
+
 ## Install
 
 1. Disable other theme extensions.
