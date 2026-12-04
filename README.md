@@ -15,9 +15,13 @@ chip under the prompt box instead of leaving you to edit the raw tag:
 - Remove: × on the chip, or remove the raw tag text from the prompt field (like stock behavior)
 - Tags and their chips stay synced in the prompt so generation still works and stock behaviors are maintained
 
+## Full minimalism fullscreen image viewer
+
+Clicking a generated image makes it fullscreen on a black background, no visible controls or buttons. Click the image or press esc to exit fullscreen like normal behavior.
+
 ## Other Notes
 
-On top of the general theming, there are various small UI changes, including a full black background when using the fullscreen viewer by clicking on a generated image. Some elements are hidden altogether, such as the top bar for the fullscreen viewer (fullscreening an image is literally just the image itself and a black background, no visible controls, click the image or press esc to exit fullscreen), the download and clear button in the top right of the gallery, and a taller default positive prompt box. In my own personal version I remove even more elements such at the prompt display below the gallery and all the buttons below the gallery, but I didn't add that to the theme since that is largely personal choice.
+On top of the general theming, there are various small UI changes. The prompt box is made twice as tall as the default. Some elements are hidden altogether, such as the download and clear button in the top right of the gallery. In my own personal version I remove even more elements such as the prompt display below the gallery and all the buttons below the gallery, but I didn't add that to the theme since that is largely personal choice.
 
 Single prompt box is shown in screenshot, but that's not part of the theme, that is just a personal custom setting in the Forge Neo config to disable the visibility of the negative prompt box (which you can do yourself very easily). Other potential visual differences like which tabs are visible are also just custom Forge settings, rather than part of the theme itself. 
 
