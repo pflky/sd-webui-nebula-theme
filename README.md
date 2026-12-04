@@ -12,8 +12,7 @@ When a LoRA is added to the prompt (`<lora:name:weight>`), Nebula shows it as a
 chip under the prompt box instead of leaving you to edit the raw tag:
 
 - Strength: up / down arrows or type a value
-- Remove: × on the chip, or remove the raw tag text from the prompt field (like stock behavior)
-- Tags and their chips stay synced in the prompt so generation still works and stock behaviors are maintained
+- Raw tags in the prompt field are synced with chips. Removing a tag removes the chip. Removing a chip removes the tag. 
 
 ## Full minimalism fullscreen image viewer
 
