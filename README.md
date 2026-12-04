@@ -3,7 +3,8 @@
 
 # Nebula Theme for Forge Neo
 
-Deep space dark + cyan accents, with structural polish.
+Deep space dark + cyan accents, with structural polish. The UI has been personalized to minimize distractions. 
+
 
 ## LoRA chips
 
@@ -14,9 +15,9 @@ chip under the prompt box instead of leaving you to edit the raw tag:
 - Remove: × on the chip
 - Tags stay synced in the prompt so generation still works
 
-## Other features
+## Other Notes
 
-Various custom UI changes, including a full black background when using the fullscreen viewer. Some elements are hidden altogether, such as the top bar for the fullscreen viewer, the download and clear button in the top right of the gallery, and various other minor changes. The UI is personalized to minimize distractions. Single prompt box is shown in screenshot, but that's not part of the theme, that is just a personal custom setting in the Forge Neo config to disable the visibility of the negative prompt box, but the positive prompt box is made taller by default within the theme. 
+Various small UI changes, including a full black background when using the fullscreen viewer by clicking on a generated image. Some elements are hidden altogether, such as the top bar for the fullscreen viewer, the download and clear button in the top right of the gallery, and various other minor changes. Single prompt box is shown in screenshot, but that's not part of the theme, that is just a personal custom setting in the Forge Neo config to disable the visibility of the negative prompt box (which you can do yourself very easily), but the positive prompt box is made taller by default within the theme. 
 
 ## Install
 
