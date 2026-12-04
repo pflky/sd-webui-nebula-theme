@@ -23,7 +23,7 @@ Clicking a generated image makes it fullscreen on a black background, no visible
 
 On top of the general theming, there are various small UI changes. The prompt box is made twice as tall as the default. Some elements are hidden altogether, such as the download and clear button in the top right of the gallery. In my own personal version I remove even more elements such as the prompt display below the gallery and all the buttons below the gallery, but I didn't add that to the theme since that is largely personal choice.
 
-Single prompt box is shown in screenshot, but that's not part of the theme, that is just a personal custom setting in the Forge Neo config to disable the visibility of the negative prompt box (which you can do yourself very easily). Other potential visual differences like which tabs are visible are also just custom Forge settings or other extensions installed, rather than part of the theme itself. 
+Negative prompt box is not shown in screenshot, but that's not part of the theme, that is just a personal custom setting in the Forge Neo config to disable the visibility of the negative prompt box (which you can do yourself very easily). Other potential visual differences like which tabs are visible are also just custom Forge settings or other extensions installed, rather than part of the theme itself. 
 
 This theme is generally not version dependent, so it should work with past, present, and future versions of Forge Neo without any issue.
 
