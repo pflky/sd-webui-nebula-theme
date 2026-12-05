@@ -1,3 +1,12 @@
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/f1f1f002-1114-4192-b7e3-2edd1cd43186" />
+# ___________________________________________________________
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/bff258a9-b5c4-4408-b7fc-0d562f1250eb" />
+
+
+
+
+
+
 # Nebula Theme for Forge Neo
 
 A dark, cyan-accented UI theme and quality-of-life extension for **Stable Diffusion WebUI Forge Neo**.
