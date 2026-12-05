@@ -159,7 +159,7 @@ Custom CSS is injected last so it can override Minimalist Fullscreen and Creator
 
 ## Credits
 
-Built as a Forge Neo–oriented theme extension with iterative UI polish (dropdown structure, generate/interrupt behavior, LoRA chips, and settings-driven accents).
+Built with Grok as a Forge Neo–oriented theme extension with iterative UI polish (dropdown structure, generate/interrupt behavior, LoRA chips, and settings-driven accents).
 
 ---
 
