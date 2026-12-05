@@ -1,5 +1,5 @@
 <img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/f1f1f002-1114-4192-b7e3-2edd1cd43186" />
-<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/bff258a9-b5c4-4408-b7fc-0d562f1250eb" />
+
 
 
 
@@ -44,6 +44,9 @@ Optional under-gallery image brightness strip (☾ / ☀), with enable toggle an
 - **The Creator's finishing touch** (off by default) — extra minimalism (hides some controls, scales some text, larger Forge toolbar)
 
 ### Settings → Nebula Theme
+
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/bff258a9-b5c4-4408-b7fc-0d562f1250eb" />
+
 - Enable / configure LoRA chips
 - Accent colors (Generate, hover, glow, slider thumb/track, selected tab, chip text, progress bar, dropdown hover/selected)
 - Color pickers where supported (glow hex is converted to `rgba` for shadows)
