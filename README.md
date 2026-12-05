@@ -166,3 +166,12 @@ Built as a Forge Neo–oriented theme extension with iterative UI polish (dropdo
 ## License
 
 Use and modify freely with your WebUI install. If you redistribute, keeping this README and crediting the theme name is appreciated but not required.
+
+---
+
+## Recommended Extensions to pair with this theme
+
+https://github.com/gutris1/sd-simple-dimension-preset
+
+https://github.com/Panchovix/sd_forge_neo_extra_samplers
+
