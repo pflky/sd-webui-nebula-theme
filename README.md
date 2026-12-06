@@ -140,7 +140,7 @@ If you experience any bugs, check back later and it will probably be fixed.
 
 ## Credits
 
-Built with Grok as a Forge Neo–oriented theme extension with iterative UI polish (dropdown structure, generate/interrupt behavior, LoRA chips, and settings-driven accents).
+Built with Grok
 
 ---
 
