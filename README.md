@@ -89,16 +89,6 @@ Add any of these keys under **Settings → User interface → Quicksettings list
 5. Hard-refresh the browser: **Ctrl+F5** (or Ctrl+Shift+R).
 6. Open **Settings → Nebula Theme** and click **Apply settings** after changes.
 
-### Optional: Quicksettings
-
-**Settings → User interface → Quicksettings list** — add:
-
-```text
-nebula_ui_brightness, nebula_ui_dynamic_brightness, nebula_img_brightness
-```
-
-(plus any other options you already use), then apply and reload.
-
 ---
 
 ## Usage notes
