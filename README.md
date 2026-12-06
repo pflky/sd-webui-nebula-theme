@@ -8,7 +8,7 @@ A dark, cyan-accented UI theme and quality-of-life extension.
 
 ## Overview
 
-Nebula restyles the interface and adds a LoRA chips system, a minimalist fullscreen viewer, advanced UI brightness controls, adjustable accent colors, optional toggleable features, PNG Info conversion from ComfyUI metadata to Forge specs, and more.
+Nebula restyles the interface, adds a new visual LoRA chips handling system, a minimalist fullscreen viewer, advanced UI brightness controls, adjustable accent colors, optional toggleable features, PNG Info conversion from ComfyUI metadata to Forge specs, and more.
 
 ---
 
