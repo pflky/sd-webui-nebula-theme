@@ -4,8 +4,7 @@
 
 A dark, cyan-accented UI theme and quality-of-life extension for **Stable Diffusion WebUI Forge Neo**.
 
-Nebula restyles the interface, adds LoRA chips under the prompt, optional minimal fullscreen viewing, brightness controls, and a settings panel for accents and custom CSS.
-
+Nebula restyles the interface, adds a LoRA chips system, ComfyUI image metadata reading support, optional toggleable features, a minimalist fullscreen viewer, advanced UI controls, adjustable accent colors and more.
 ---
 
 ## Features
