@@ -54,6 +54,8 @@ Optional under-gallery image brightness strip (☾ / ☀), with toggle and verti
 - Custom gallery image brightness slider
 - **Custom CSS** (multi-line) with enable switch
 
+---
+
 ### Quicksettings
 Add any of these keys under **Settings → User interface → Quicksettings list**:
 
