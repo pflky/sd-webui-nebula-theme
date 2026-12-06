@@ -55,7 +55,7 @@ Optional under-gallery mouseover dynamic image brightness strip (☾ / ☀), wit
 ---
 
 - Configure LoRA chips
-- Customizable accent colors
+- Customizable UI accent colors
 - ComfyUI to Forge image generation PNG Info metadata handling (with some limitations)
 - Custom UI Reload animation
 - Custom gallery image brightness slider
