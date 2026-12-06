@@ -46,10 +46,8 @@ Optional under-gallery image brightness strip (☾ / ☀), with enable toggle an
 - Accent colors (Generate, hover, glow, slider thumb/track, selected tab, chip text, progress bar, dropdown hover/selected)
 - Color pickers where supported (glow hex is converted to `rgba` for shadows)
 - Restore-default accents toggle
+- PNG Info can parse ComfyUI image generation metadata
 - **Custom CSS** (multi-line) with enable switch
-
-**CSS cascade (later wins):**  
-theme styles → Minimalist Fullscreen → Creator's touch → **Enable Custom CSS**
 
 ### Quicksettings
 Add any of these keys under **Settings → User interface → Quicksettings list**:
