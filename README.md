@@ -104,12 +104,8 @@ nebula_ui_brightness, nebula_ui_dynamic_brightness, nebula_img_brightness
 ## Usage notes
 
 ### LoRA chips
-- Add LoRAs from Extra Networks (or type tags) as usual; chips appear under the positive prompt.
-- With **Hide LoRA tags** enabled, the textarea stays clean; tags are re-injected when you hit Generate.
-
-### Image brightness
-- Affects **display only** (CSS `filter`), not saved files.
-- Covers txt2img/img2img galleries, img2img inputs, PNG Info, extras, and fullscreen/lightbox when possible.
+- Add LoRAs from Extra Networks (or type tags) as usual; chips appear under the selected prompt field (can add chips to negative prompt too).
+- With **Hide LoRA tags** enabled, the textarea stays clean.
 
 ### Custom CSS
 1. Enable **Enable custom CSS**
