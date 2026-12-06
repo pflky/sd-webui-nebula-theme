@@ -21,9 +21,9 @@ Nebula restyles the interface, adds a new visual LoRA handling system, a minimal
 
 ### LoRA chips
 - `<lora:name:weight>` tags appear as **chips under the prompt**
-- Strength via **up / down** or by typing (including **negative** weights)
+- Strength via **up / down**
 - Configurable step size (default **0.1**)
-- Optional **hide tags in the prompt field** (chips stay primary; tags are still applied on generate)
+- Optional **hide LoRA tags in the prompt field** (chips stay primary; tags are still applied on generate)
 - Chip **text color**, **size scale (%)**, and **vertical position** are configurable
 
 ### Brightness controls
