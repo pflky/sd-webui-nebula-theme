@@ -56,6 +56,10 @@ Optional under-gallery mouseover image brightness strip (☾ / ☀), with toggle
 
 ---
 
+<img width="2524" height="1020" alt="image" src="https://github.com/user-attachments/assets/4e302e54-5440-4071-bd82-de0e146642b0" />
+
+---
+
 ### Quicksettings
 Add any of these keys under **Settings → User interface → Quicksettings list**:
 
