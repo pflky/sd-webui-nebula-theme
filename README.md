@@ -27,7 +27,7 @@ Nebula restyles the interface, adds LoRA chips under the prompt, optional minima
 ### Brightness controls
 | Control | What it does |
 |--------|----------------|
-| **Nebula UI Brightness** | Linear brightness for UI chrome (not gallery images) |
+| **Nebula UI Brightness** | Linear brightness for UI chrome |
 | **Nebula UI Dynamic Brightness** | Non-linear: darker elements dim less; brighter elements brighten less (and the reverse when raising brightness) |
 | **Nebula Image Brightness** | Preview-only brightness for generated / img2img / PNG Info / fullscreen images |
 
@@ -61,8 +61,7 @@ Add any of these keys under **Settings → User interface → Quicksettings list
 
 ## Requirements
 
-- [Forge Neo](https://github.com) (or a Forge build that loads extension `style.css` + `javascript/` + `scripts/` the same way)
-- No extra Python packages beyond the WebUI environment
+- [Forge Neo](https://github.com)
 
 ---
 
