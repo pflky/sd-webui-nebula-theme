@@ -67,6 +67,8 @@ Add any of these keys under **Settings → User interface → Quicksettings list
 - `nebula_ui_dynamic_brightness`
 - `nebula_img_brightness`
 
+<img width="816" height="74" alt="image" src="https://github.com/user-attachments/assets/6f32a4fc-b739-4ea4-8253-fa976c50b74e" />
+
 ---
 
 ## Requirements
