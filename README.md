@@ -32,8 +32,9 @@ Nebula restyles the interface, adds a new visual LoRA handling system, a minimal
 | Control | What it does |
 |--------|----------------|
 | **Nebula UI Brightness** | Linear brightness for UI chrome |
-| **Nebula UI Dynamic Brightness** | Non-linear: darker elements dim less; brighter elements brighten less |
 | **Nebula Image Brightness** | Preview-only brightness adjustment for generated / img2img / PNG Info |
+| **Nebula UI Dynamic Brightness** | Non-linear: darker elements dim less; brighter elements brighten less |
+
 
 <img width="816" height="74" alt="image" src="https://github.com/user-attachments/assets/6f32a4fc-b739-4ea4-8253-fa976c50b74e" />
 
