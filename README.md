@@ -50,7 +50,7 @@ Optional under-gallery mouseover image brightness strip (☾ / ☀), with toggle
 - Configure LoRA chips
 - Customizable Accent colors
 - PNG Info can read and apply ComfyUI image generation metadata (with some limitations)
-- Custom reload animation
+- Custom UI Reload animation
 - Custom gallery image brightness slider
 - **Custom CSS** injection (multi-line) with enable/disable switch
 
