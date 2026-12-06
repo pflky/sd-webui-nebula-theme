@@ -32,7 +32,7 @@ Overview: Nebula restyles the interface and adds a LoRA chips system, a minimali
 Optional under-gallery image brightness strip (☾ / ☀), with toggle and vertical position settings.
 
 ### Fullscreen & minimalism
-- **Minimalist Fullscreen Image Viewer** (on by default) — hides lightbox chrome for a cleaner viewer
+- **Minimalist Fullscreen Image Viewer** (on by default) — hides lightbox buttons and puts the generated image on a black background for a cleaner view
 - **The Creator's finishing touch** (off by default) — extra minimalism (hides some controls, scales some text, larger Forge toolbar)
 
 ### Settings → Nebula Theme
@@ -64,23 +64,23 @@ Add any of these keys under **Settings → User interface → Quicksettings list
 
 ## Installation
 
-1. **Close** the WebUI if it is running.
-2. Disable or remove **other theme extensions** to avoid CSS fights.
+1. **Close** the WebUI if it is running
+2. Disable or remove **other theme extensions** to avoid CSS fights
 3. Copy the `sd-webui-nebula-theme` folder into your WebUI `extensions` directory:
 
    ```text
    <forge-neo>/extensions/sd-webui-nebula-theme/
    ```
 
-4. Start Forge Neo.
+4. Start Forge Neo
 
 ---
 
 ## Usage notes
 
 ### LoRA chips
-- Add LoRAs from Extra Networks as usual; chips appear under the selected prompt field (supports negative prompt chips too).
-- With **Hide LoRA tags** enabled, the prompt field stays clean.
+- Add LoRAs from Extra Networks as usual; chips appear under the selected prompt field (supports negative prompt chips too)
+- With **Hide LoRA tags** enabled, the prompt field stays clean
 
 ### Custom CSS
 1. Enable **Custom CSS**
@@ -126,7 +126,7 @@ If you experience any bugs, check back later and it will probably be fixed.
 
 ## Credits
 
-Built with Grok
+Coded with Grok.
 
 ---
 
