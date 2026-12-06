@@ -13,9 +13,8 @@ Nebula restyles the interface, adds LoRA chips under the prompt, optional minima
 ### Visual theme
 - Deep-space dark surfaces with cyan accents
 - Polished buttons, dropdowns, sliders, tabs, and progress bar
-- Interrupt / Skip styled to join cleanly while generating
 - Context menu and gallery chrome tuned for a cleaner look
-- Optional baked layout polish (sampler/scheduler text, progress alignment, etc.)
+- Optional layout options
 
 ### LoRA chips
 - `<lora:name:weight>` tags appear as **chips under the prompt**
@@ -42,11 +41,11 @@ Optional under-gallery image brightness strip (☾ / ☀), with enable toggle an
 <img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/e69ff1be-dad9-43a7-a7c1-d4dce4792fd1" />
 
 
-- Enable / configure LoRA chips
-- Accent colors (Generate, hover, glow, slider thumb/track, selected tab, chip text, progress bar, dropdown hover/selected)
-- Color pickers where supported (glow hex is converted to `rgba` for shadows)
-- Restore-default accents toggle
-- PNG Info can parse ComfyUI image generation metadata
+- Configure LoRA chips
+- Customizable Accent colors
+- PNG Info can read and apply ComfyUI image generation metadata (with some limitations)
+- Custom reload animation
+- Custom gallery image brightness slider
 - **Custom CSS** (multi-line) with enable switch
 
 ### Quicksettings
