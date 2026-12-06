@@ -39,10 +39,13 @@ Optional under-gallery image brightness strip (☾ / ☀), with toggle and verti
 - **Minimalist Fullscreen Image Viewer** (on by default) — hides lightbox buttons and puts the generated image on a black background for a cleaner view
 - **The Creator's finishing touch** (off by default) — extra minimalism (hides some controls, scales some text, larger Forge toolbar)
 
+---
+
 ### Settings → Nebula Theme
 
 <img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/e69ff1be-dad9-43a7-a7c1-d4dce4792fd1" />
 
+---
 
 - Configure LoRA chips
 - Customizable Accent colors
