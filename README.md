@@ -12,9 +12,8 @@ Nebula restyles the interface, adds LoRA chips under the prompt, optional minima
 
 ### Visual theme
 - Deep-space dark surfaces with cyan accents
-- Polished buttons, dropdowns, sliders, tabs, and progress bar
-- Context menu and gallery chrome tuned for a cleaner look
-- Optional layout options
+- Polished buttons, dropdowns, sliders, tabs, progress bar, context menu, and gallery chrome
+- Optional layout features
 
 ### LoRA chips
 - `<lora:name:weight>` tags appear as **chips under the prompt**
@@ -92,8 +91,8 @@ Add any of these keys under **Settings → User interface → Quicksettings list
 ## Usage notes
 
 ### LoRA chips
-- Add LoRAs from Extra Networks (or type tags) as usual; chips appear under the selected prompt field (can add chips to negative prompt too).
-- With **Hide LoRA tags** enabled, the textarea stays clean.
+- Add LoRAs from Extra Networks as usual; chips appear under the selected prompt field (supports negative prompt chips too).
+- With **Hide LoRA tags** enabled, the prompt field stays clean.
 
 ### Custom CSS
 1. Enable **Enable custom CSS**
