@@ -1,0 +1,891 @@
+/**
+ * Nebula — PNG Info card stack + ComfyUI → Forge metadata conversion (display/use)
+ */
+(function () {
+  "use strict";
+
+  var ROOT_ID = "nebula-pnginfo-cards";
+  var applying = false;
+  var lastFingerprint = "";
+  var debounceT = null;
+
+  function featureEnabled() {
+    try {
+      if (typeof opts !== "undefined" && opts && opts.nebula_pnginfo_cards !== undefined) {
+        var v = opts.nebula_pnginfo_cards;
+        return !(v === false || v === "false" || v === 0 || v === "0");
+      }
+    } catch (e) {}
+    try {
+      if (window.opts && window.opts.nebula_pnginfo_cards !== undefined) {
+        var v2 = window.opts.nebula_pnginfo_cards;
+        return !(v2 === false || v2 === "false" || v2 === 0 || v2 === "0");
+      }
+    } catch (e2) {}
+    var root = document.getElementById("setting_nebula_pnginfo_cards");
+    if (root) {
+      var input = root.querySelector('input[type="checkbox"]');
+      if (input) return !!input.checked;
+    }
+    return true;
+  }
+
+  function comfyEnabled() {
+    try {
+      if (typeof opts !== "undefined" && opts && opts.nebula_pnginfo_comfy !== undefined) {
+        var v = opts.nebula_pnginfo_comfy;
+        return !(v === false || v === "false" || v === 0 || v === "0");
+      }
+    } catch (e) {}
+    try {
+      if (window.opts && window.opts.nebula_pnginfo_comfy !== undefined) {
+        var v2 = window.opts.nebula_pnginfo_comfy;
+        return !(v2 === false || v2 === "false" || v2 === 0 || v2 === "0");
+      }
+    } catch (e2) {}
+    var root = document.getElementById("setting_nebula_pnginfo_comfy");
+    if (root) {
+      var input = root.querySelector('input[type="checkbox"]');
+      if (input) return !!input.checked;
+    }
+    return true;
+  }
+
+  function readColorOpt(key, fallback) {
+    try {
+      if (typeof opts !== "undefined" && opts && opts[key]) return String(opts[key]);
+    } catch (e) {}
+    try {
+      if (window.opts && window.opts[key]) return String(window.opts[key]);
+    } catch (e2) {}
+    return fallback;
+  }
+
+  function accentColor() {
+    return readColorOpt("nebula_pnginfo_accent", "#22d3ee");
+  }
+
+  function titleColor() {
+    return readColorOpt("nebula_pnginfo_title_color", "#22d3ee");
+  }
+
+  function accentBarEnabled() {
+    try {
+      if (typeof opts !== "undefined" && opts && opts.nebula_pnginfo_accent_bar !== undefined) {
+        var v = opts.nebula_pnginfo_accent_bar;
+        return !(v === false || v === "false" || v === 0 || v === "0");
+      }
+    } catch (e) {}
+    try {
+      if (window.opts && window.opts.nebula_pnginfo_accent_bar !== undefined) {
+        var v2 = window.opts.nebula_pnginfo_accent_bar;
+        return !(v2 === false || v2 === "false" || v2 === 0 || v2 === "0");
+      }
+    } catch (e2) {}
+    return true;
+  }
+
+  function applyAccentVars() {
+    var bar = accentColor() || "#22d3ee";
+    var title = titleColor() || "#22d3ee";
+    document.documentElement.style.setProperty("--nebula-pnginfo-accent", bar);
+    document.documentElement.style.setProperty("--nebula-pnginfo-title", title);
+    document.documentElement.classList.toggle("nebula-pnginfo-no-accent-bar", !accentBarEnabled());
+  }
+
+  /* —— ComfyUI → Forge —— */
+
+  var COMFY_SAMPLER_MAP = {
+    euler: "Euler",
+    euler_ancestral: "Euler a",
+    heun: "Heun",
+    heunpp2: "Heun",
+    dpm_2: "DPM2",
+    dpm_2_ancestral: "DPM2 a",
+    lms: "LMS",
+    dpm_fast: "DPM fast",
+    dpm_adaptive: "DPM adaptive",
+    dpmpp_2s_ancestral: "DPM++ 2S a",
+    dpmpp_sde: "DPM++ SDE",
+    dpmpp_sde_gpu: "DPM++ SDE",
+    dpmpp_2m: "DPM++ 2M",
+    dpmpp_2m_sde: "DPM++ 2M SDE",
+    dpmpp_2m_sde_gpu: "DPM++ 2M SDE",
+    dpmpp_3m_sde: "DPM++ 3M SDE",
+    dpmpp_3m_sde_gpu: "DPM++ 3M SDE",
+    ddpm: "DDPM",
+    ddim: "DDIM",
+    uni_pc: "UniPC",
+    uni_pc_bh2: "UniPC",
+    lcm: "LCM",
+    deis: "DEIS",
+  };
+
+  var COMFY_SCHEDULER_MAP = {
+    normal: "Normal",
+    karras: "Karras",
+    exponential: "Exponential",
+    sgm_uniform: "SGM Uniform",
+    simple: "Simple",
+    ddim_uniform: "DDIM",
+    beta: "Beta",
+    linear_quadratic: "Linear Quadratic",
+    kl_optimal: "KL Optimal",
+  };
+
+  // Forge-facing names we will emit — if mapping fails, omit sampler/scheduler entirely
+  var FORGE_SAMPLER_NAMES = {
+    "Euler": 1,
+    "Euler a": 1,
+    "Heun": 1,
+    "DPM2": 1,
+    "DPM2 a": 1,
+    "LMS": 1,
+    "DPM fast": 1,
+    "DPM adaptive": 1,
+    "DPM++ 2S a": 1,
+    "DPM++ SDE": 1,
+    "DPM++ 2M": 1,
+    "DPM++ 2M SDE": 1,
+    "DPM++ 2M SDE Heun": 1,
+    "DPM++ 3M SDE": 1,
+    "DDPM": 1,
+    "DDIM": 1,
+    "UniPC": 1,
+    "LCM": 1,
+    "DEIS": 1,
+    "Restart": 1,
+    "PLMS": 1,
+  };
+
+  var FORGE_SCHEDULER_NAMES = {
+    "Automatic": 1,
+    "Uniform": 1,
+    "Karras": 1,
+    "Exponential": 1,
+    "Polyexponential": 1,
+    "SGM Uniform": 1,
+    "Normal": 1,
+    "Simple": 1,
+    "DDIM": 1,
+    "Beta": 1,
+    "Linear Quadratic": 1,
+    "KL Optimal": 1,
+    "Align Your Steps": 1,
+  };
+
+  function tryParseJSON(str) {
+    if (!str || typeof str !== "string") return null;
+    var s = str.trim();
+    if (s.charAt(0) !== "{" && s.charAt(0) !== "[") return null;
+    try {
+      return JSON.parse(s);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function extractJSONObjects(text) {
+    var found = [];
+    if (!text) return found;
+    // Whole text
+    var whole = tryParseJSON(text);
+    if (whole) found.push(whole);
+    // Embedded JSON blobs
+    var re = /\{[\s\S]*\}/g;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      if (m[0].length < 20) continue;
+      var j = tryParseJSON(m[0]);
+      if (j) found.push(j);
+    }
+    return found;
+  }
+
+  function isComfyWorkflow(obj) {
+    if (!obj || typeof obj !== "object") return false;
+    // prompt format: { "3": { class_type, inputs }, ... }
+    var keys = Object.keys(obj);
+    if (!keys.length) return false;
+    var hit = 0;
+    for (var i = 0; i < Math.min(keys.length, 30); i++) {
+      var n = obj[keys[i]];
+      if (n && typeof n === "object" && (n.class_type || n.classType)) hit++;
+    }
+    if (hit >= 1) return true;
+    // wrapper { prompt: {...}, workflow: {...} }
+    if (obj.prompt && isComfyWorkflow(obj.prompt)) return true;
+    if (obj.workflow && (obj.workflow.nodes || isComfyWorkflow(obj.workflow))) return true;
+    return false;
+  }
+
+  function getPromptGraph(obj) {
+    if (!obj) return null;
+    if (obj.prompt && typeof obj.prompt === "object" && isComfyWorkflow(obj.prompt)) return obj.prompt;
+    if (isComfyWorkflow(obj) && !obj.nodes) return obj;
+    return null;
+  }
+
+  function nodesList(graph) {
+    var list = [];
+    if (!graph) return list;
+    if (Array.isArray(graph.nodes)) {
+      graph.nodes.forEach(function (n) {
+        list.push({
+          id: String(n.id),
+          class_type: n.type || n.class_type,
+          inputs: n.inputs || {},
+          widgets: n.widgets_values,
+        });
+      });
+      return list;
+    }
+    Object.keys(graph).forEach(function (id) {
+      var n = graph[id];
+      if (!n || typeof n !== "object") return;
+      list.push({
+        id: String(id),
+        class_type: n.class_type || n.classType || "",
+        inputs: n.inputs || {},
+        widgets: n.widgets_values,
+      });
+    });
+    return list;
+  }
+
+  function inputVal(inputs, key) {
+    if (!inputs || inputs[key] === undefined) return undefined;
+    var v = inputs[key];
+    // Comfy refs look like [nodeId, slot]
+    if (Array.isArray(v) && v.length >= 1 && (typeof v[0] === "string" || typeof v[0] === "number")) {
+      return null; // link, not literal
+    }
+    return v;
+  }
+
+  function findNodes(list, typePred) {
+    return list.filter(function (n) {
+      return typePred(String(n.class_type || ""));
+    });
+  }
+
+  function mapSampler(name) {
+    if (!name) return "";
+    var k = String(name).toLowerCase().replace(/\s+/g, "_");
+    var mapped = COMFY_SAMPLER_MAP[k];
+    if (!mapped) {
+      // Already a Forge-style label?
+      if (FORGE_SAMPLER_NAMES[name]) return name;
+      return ""; // unknown to Forge — omit
+    }
+    return FORGE_SAMPLER_NAMES[mapped] ? mapped : "";
+  }
+
+  function mapScheduler(name) {
+    if (!name) return "";
+    var k = String(name).toLowerCase().replace(/\s+/g, "_");
+    var mapped = COMFY_SCHEDULER_MAP[k];
+    if (!mapped) {
+      if (FORGE_SCHEDULER_NAMES[name]) return name;
+      return ""; // unknown to Forge — omit
+    }
+    return FORGE_SCHEDULER_NAMES[mapped] ? mapped : "";
+  }
+
+  function comfyToForge(graph) {
+    var list = nodesList(graph);
+    if (!list.length) return null;
+
+    var pos = "";
+    var neg = "";
+    var steps = "";
+    var cfg = "";
+    var seed = "";
+    var sampler = "";
+    var scheduler = "";
+    var width = "";
+    var height = "";
+    var model = "";
+    var loras = [];
+
+    // CLIP text encodes
+    findNodes(list, function (t) {
+      return /CLIPTextEncode/i.test(t);
+    }).forEach(function (n) {
+      var text = inputVal(n.inputs, "text");
+      if (text == null && n.widgets && n.widgets.length) text = n.widgets[0];
+      if (text == null) return;
+      text = String(text);
+      // Heuristic: first encode = positive if empty, or title hints
+      var title = (n.inputs && n.inputs.title) || "";
+      if (/neg/i.test(String(n.class_type + title)) || /negative/i.test(text.slice(0, 20))) {
+        if (!neg) neg = text;
+      } else if (!pos) pos = text;
+      else if (!neg) neg = text;
+    });
+
+    // Sometimes two encodes: longer first is not reliable — prefer nodes named positive
+    // Refine: if we assigned both from order, keep
+
+    // KSampler family
+    findNodes(list, function (t) {
+      return /KSampler/i.test(t) || /SamplerCustom/i.test(t);
+    }).forEach(function (n, idx) {
+      if (idx > 0 && steps) return; // first sampler wins
+      var inp = n.inputs || {};
+      var s = inputVal(inp, "steps");
+      var c = inputVal(inp, "cfg");
+      var sd = inputVal(inp, "seed");
+      if (sd == null) sd = inputVal(inp, "noise_seed");
+      var sp = inputVal(inp, "sampler_name");
+      var sch = inputVal(inp, "scheduler");
+      if (s != null) steps = String(s);
+      if (c != null) cfg = String(c);
+      if (sd != null) seed = String(sd);
+      if (sp != null) sampler = mapSampler(sp);
+      if (sch != null) scheduler = mapScheduler(sch);
+      // widgets_values order for KSampler: seed, steps, cfg, sampler_name, scheduler, denoise
+      if (n.widgets && n.widgets.length >= 5) {
+        if (seed === "" && n.widgets[0] != null) seed = String(n.widgets[0]);
+        if (steps === "" && n.widgets[1] != null) steps = String(n.widgets[1]);
+        if (cfg === "" && n.widgets[2] != null) cfg = String(n.widgets[2]);
+        if (sampler === "" && n.widgets[3] != null) sampler = mapSampler(n.widgets[3]);
+        if (scheduler === "" && n.widgets[4] != null) scheduler = mapScheduler(n.widgets[4]);
+      }
+    });
+
+    // EmptyLatentImage / size — ignore hires/upscale nodes (not Forge-translated)
+    findNodes(list, function (t) {
+      if (/Upscale|Hires|UltimateSD|ImageScale|LatentUpscale/i.test(t)) return false;
+      return /EmptyLatentImage/i.test(t) || /EmptySD3LatentImage/i.test(t);
+    }).forEach(function (n, idx) {
+      if (idx > 0 && width) return;
+      var w = inputVal(n.inputs, "width");
+      var h = inputVal(n.inputs, "height");
+      if (w == null && n.widgets) w = n.widgets[0];
+      if (h == null && n.widgets) h = n.widgets[1];
+      if (w != null) width = String(w);
+      if (h != null) height = String(h);
+    });
+
+    // Checkpoint
+    findNodes(list, function (t) {
+      return /CheckpointLoader/i.test(t);
+    }).forEach(function (n, idx) {
+      if (idx > 0 && model) return;
+      var name = inputVal(n.inputs, "ckpt_name");
+      if (name == null && n.widgets) name = n.widgets[0];
+      if (name != null) model = String(name).replace(/\.safetensors$/i, "").replace(/\.ckpt$/i, "");
+    });
+
+    // LoRA
+    findNodes(list, function (t) {
+      return /LoraLoader/i.test(t);
+    }).forEach(function (n) {
+      var name = inputVal(n.inputs, "lora_name");
+      var str = inputVal(n.inputs, "strength_model");
+      if (name == null && n.widgets) name = n.widgets[0];
+      if (str == null && n.widgets && n.widgets[1] != null) str = n.widgets[1];
+      if (name == null) return;
+      name = String(name).replace(/\.safetensors$/i, "");
+      var w = str != null && isFinite(parseFloat(str)) ? parseFloat(str) : 1;
+      loras.push({ name: name, weight: w });
+      // inject into prompt as forge tags
+      pos = (pos ? pos + " " : "") + "<lora:" + name + ":" + w + ">";
+    });
+
+    // Need at least something useful
+    if (!pos && !neg && !steps && !model) return null;
+
+    var size = width && height ? width + "x" + height : "";
+    var parts = [];
+    // Only emit sampler/scheduler when mapped to a known Forge value
+    if (steps !== "") parts.push("Steps: " + steps);
+    if (sampler) parts.push("Sampler: " + sampler);
+    if (scheduler) parts.push("Schedule type: " + scheduler);
+    if (cfg !== "") parts.push("CFG scale: " + cfg);
+    if (seed !== "") parts.push("Seed: " + seed);
+    if (size) parts.push("Size: " + size);
+    if (model) parts.push("Model: " + model);
+    // Intentionally omit Hires upscaler / hires steps / denoising from Comfy — not translated
+
+    var out = pos || "";
+    if (neg) out += "\nNegative prompt: " + neg;
+    if (parts.length) out += "\n" + parts.join(", ");
+    return out;
+  }
+
+  function convertComfyIfNeeded(text) {
+    if (!text) return text;
+    if (!comfyEnabled()) return text;
+    // Already Forge-style
+    if (/Steps:\s*\d+/i.test(text) && /Negative prompt:/i.test(text)) return text;
+    if (/Steps:\s*\d+/i.test(text) && !/class_type/i.test(text)) return text;
+
+    var objs = extractJSONObjects(text);
+    for (var i = 0; i < objs.length; i++) {
+      var obj = objs[i];
+      if (!isComfyWorkflow(obj)) continue;
+      var graph = getPromptGraph(obj);
+      if (!graph && obj.workflow) {
+        // API format sometimes only workflow with nodes array — limited
+        graph = obj.prompt || null;
+      }
+      if (!graph) continue;
+      var forge = comfyToForge(graph);
+      if (forge) return forge;
+    }
+
+    // Text mentions ComfyUI but JSON failed
+    return text;
+  }
+
+  /* —— text sources —— */
+
+  function getGenerationText() {
+    var tab = document.getElementById("tab_pnginfo");
+    if (!tab) return "";
+    var candidates = [];
+
+    ["pnginfo_html", "pnginfo_generation_info", "generation_info_pnginfo"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || (el.closest && el.closest("#" + ROOT_ID))) return;
+      var t = el.tagName === "TEXTAREA" || el.tagName === "INPUT" ? el.value : el.innerText || el.textContent;
+      if (t && t.trim()) candidates.push(t.trim());
+    });
+
+    tab.querySelectorAll("textarea").forEach(function (ta) {
+      if (ta.closest("#" + ROOT_ID)) return;
+      var v = (ta.value || "").trim();
+      if (v && (/Steps:\s*/i.test(v) || /class_type/i.test(v) || /\{/.test(v))) candidates.push(v);
+    });
+
+    tab.querySelectorAll(".html-container, .prose, .gradio-html").forEach(function (el) {
+      if (el.id === ROOT_ID || el.closest("#" + ROOT_ID)) return;
+      if (el.querySelector && el.querySelector("#" + ROOT_ID)) return;
+      var v = (el.innerText || "").trim();
+      if (!v || /nebula-png-card/i.test(v)) return;
+      if (/Steps:\s*/i.test(v) || /Negative prompt:/i.test(v) || /class_type/i.test(v) || /CheckpointLoader/i.test(v))
+        candidates.push(v);
+    });
+
+    if (!candidates.length) return "";
+    candidates.sort(function (a, b) {
+      return b.length - a.length;
+    });
+    return convertComfyIfNeeded(candidates[0]);
+  }
+
+  function cleanLoraName(name) {
+    return String(name || "")
+      .trim()
+      .replace(/^["']+|["']+$/g, "")
+      .replace(/^["']+/, "")
+      .trim();
+  }
+
+  function parseInfo(raw) {
+    if (!raw || raw.length < 3) return null;
+    if (/nebula-png-card/i.test(raw)) return null;
+
+    var text = convertComfyIfNeeded(raw.replace(/\r\n/g, "\n").trim());
+    text = text.replace(/^parameters\s*/i, "").trim();
+    if (/^Prompt\s*$/im.test(text) && text.length < 40) return null;
+
+    var negIdx = text.search(/\nNegative prompt:\s*/i);
+    var paramsIdx = text.search(/\nSteps:\s*/i);
+
+    var prompt = "";
+    var negative = "";
+    var paramsLine = "";
+
+    if (paramsIdx >= 0) {
+      paramsLine = text.slice(paramsIdx + 1).trim();
+      var head = text.slice(0, paramsIdx);
+      if (negIdx >= 0 && negIdx < paramsIdx) {
+        prompt = head.slice(0, negIdx).trim();
+        negative = head.slice(negIdx).replace(/^Negative prompt:\s*/i, "").trim();
+      } else {
+        prompt = head.trim();
+      }
+    } else if (negIdx >= 0) {
+      prompt = text.slice(0, negIdx).trim();
+      negative = text.slice(negIdx).replace(/^Negative prompt:\s*/i, "").trim();
+    } else if (/^Steps:\s*/i.test(text)) {
+      paramsLine = text;
+    } else {
+      prompt = text;
+    }
+
+    var params = {};
+    if (paramsLine) {
+      var pl = paramsLine;
+      var parts = [];
+      var buf = "";
+      var depth = 0;
+      for (var i = 0; i < pl.length; i++) {
+        var ch = pl[i];
+        if (ch === "(" || ch === "[" || ch === "{") depth++;
+        if (ch === ")" || ch === "]" || ch === "}") depth = Math.max(0, depth - 1);
+        if (ch === "," && depth === 0) {
+          parts.push(buf.trim());
+          buf = "";
+        } else buf += ch;
+      }
+      if (buf.trim()) parts.push(buf.trim());
+      parts.forEach(function (part) {
+        var m = part.match(/^([^:]+):\s*(.*)$/);
+        if (!m) return;
+        var key = m[1].trim();
+        if (/^Hires/i.test(key) || /upscaler/i.test(key)) return; // never surface hires/upscaler
+        params[key] = m[2].trim();
+      });
+    }
+
+    var loraRe = /<lora:([^:>]+)(?::(-?[0-9]*\.?[0-9]+))?>/gi;
+    var loras = [];
+    var seen = {};
+    function addLora(name, w, fromTag) {
+      name = cleanLoraName(name);
+      if (!name) return;
+      var k = name.toLowerCase();
+      if (seen[k]) {
+        if (fromTag) {
+          for (var i = 0; i < loras.length; i++) {
+            if (loras[i].name.toLowerCase() === k) {
+              loras[i].weight = w;
+              break;
+            }
+          }
+        }
+        return;
+      }
+      seen[k] = true;
+      loras.push({ name: name, weight: w });
+    }
+
+    var blob = prompt + "\n" + negative;
+    var lm;
+    loraRe.lastIndex = 0;
+    while ((lm = loraRe.exec(blob)) !== null) {
+      var ww = lm[2] !== undefined && lm[2] !== "" ? parseFloat(lm[2]) : 1;
+      if (!isFinite(ww)) ww = 1;
+      addLora(lm[1], ww, true);
+    }
+    Object.keys(params).forEach(function (k) {
+      if (!/lora/i.test(k) || !params[k]) return;
+      String(params[k])
+        .split(",")
+        .forEach(function (bit) {
+          var name = cleanLoraName(bit.split(":")[0]);
+          if (name) addLora(name, 1, false);
+        });
+    });
+
+    var stripLora = function (s) {
+      return (s || "").replace(/<lora:[^>]+>/gi, "").replace(/[ \t]{2,}/g, " ").trim();
+    };
+    function stripParamsLabel(s) {
+      return (s || "")
+        .replace(/^parameters\s*/i, "")
+        .replace(/^\s*parameters\s*$/im, "")
+        .replace(/\nparameters\n/gi, "\n")
+        .trim();
+    }
+
+    var negClean = stripParamsLabel(stripLora(negative));
+    if (/^unknown$/i.test(negClean) || /^n\/?a$/i.test(negClean) || /^none$/i.test(negClean)) negClean = "";
+
+    return {
+      prompt: stripParamsLabel(stripLora(prompt)),
+      negative: negClean,
+      loras: loras,
+      params: params,
+      forgeText: text,
+    };
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null && text !== "") n.textContent = text;
+    return n;
+  }
+
+  function card(title, bodyNode) {
+    var c = el("div", "nebula-png-card");
+    c.appendChild(el("div", "nebula-png-card-title", title));
+    var body = el("div", "nebula-png-card-body");
+    if (typeof bodyNode === "string") body.textContent = bodyNode;
+    else if (bodyNode) body.appendChild(bodyNode);
+    c.appendChild(body);
+    return c;
+  }
+
+  function kvGrid(entries) {
+    var grid = el("div", "nebula-png-kv");
+    entries.forEach(function (pair) {
+      if (pair[1] == null || pair[1] === "") return;
+      var row = el("div", "nebula-png-kv-row");
+      row.appendChild(el("div", "nebula-png-k", pair[0]));
+      row.appendChild(el("div", "nebula-png-v", String(pair[1])));
+      grid.appendChild(row);
+    });
+    return grid;
+  }
+
+  function loraChips(loras) {
+    var wrap = el("div", "nebula-png-loras");
+    if (!loras.length) {
+      wrap.appendChild(el("span", "nebula-png-empty", "None detected"));
+      return wrap;
+    }
+    loras.forEach(function (L) {
+      var chip = el("span", "nebula-png-lora-chip");
+      chip.appendChild(el("span", "nebula-png-lora-name", L.name));
+      chip.appendChild(el("span", "nebula-png-lora-w", String(L.weight)));
+      wrap.appendChild(chip);
+    });
+    return wrap;
+  }
+
+  function pick(params, names) {
+    for (var i = 0; i < names.length; i++) {
+      if (params[names[i]] != null && params[names[i]] !== "") return params[names[i]];
+    }
+    return "";
+  }
+
+  function buildCards(data) {
+    var root = el("div", "nebula-pnginfo-cards");
+    root.id = ROOT_ID;
+    root.setAttribute("data-nebula-pnginfo", "1");
+
+    function meaningfulNegative(s) {
+      if (s == null) return false;
+      var t = String(s).replace(/^Negative prompt:\s*/i, "").trim();
+      if (!t) return false;
+      if (/^unknown$/i.test(t)) return false;
+      if (/^n\/?a$/i.test(t)) return false;
+      if (/^none$/i.test(t)) return false;
+      return true;
+    }
+
+    if (data.prompt) root.appendChild(card("Prompt", data.prompt));
+    if (meaningfulNegative(data.negative)) {
+      var negBody = String(data.negative).replace(/^Negative prompt:\s*/i, "").trim();
+      root.appendChild(card("Negative prompt", negBody));
+    }
+    root.appendChild(card("LoRAs", loraChips(data.loras)));
+
+    var samplerCard = kvGrid([
+      ["Steps", pick(data.params, ["Steps"])],
+      ["Sampler", pick(data.params, ["Sampler", "Sampler scheduler"])],
+      ["Schedule", pick(data.params, ["Schedule type", "Schedule", "Scheduler"])],
+      ["CFG scale", pick(data.params, ["CFG scale", "CFG Scale", "Guidance scale"])],
+      ["Distilled CFG", pick(data.params, ["Distilled CFG Scale", "Distilled CFG"])],
+    ]);
+    if (samplerCard.childNodes.length) root.appendChild(card("Sampler / Schedule", samplerCard));
+
+    var sizeCard = kvGrid([
+      ["Size", pick(data.params, ["Size"])],
+      ["Seed", pick(data.params, ["Seed"])],
+      ["Denoising", pick(data.params, ["Denoising strength"])],
+      ["Clip skip", pick(data.params, ["Clip skip"])],
+    ]);
+    if (sizeCard.childNodes.length) root.appendChild(card("Size & Seed", sizeCard));
+
+    var modelCard = kvGrid([
+      ["Model", pick(data.params, ["Model"])],
+      ["Model hash", pick(data.params, ["Model hash"])],
+      ["VAE", pick(data.params, ["VAE", "VAE hash"])],
+      ["Version", pick(data.params, ["Version"])],
+    ]);
+    if (modelCard.childNodes.length) root.appendChild(card("Model / VAE", modelCard));
+
+    var used = {
+      Steps: 1,
+      Sampler: 1,
+      "Schedule type": 1,
+      Schedule: 1,
+      Scheduler: 1,
+      "CFG scale": 1,
+      "CFG Scale": 1,
+      "Guidance scale": 1,
+      "Distilled CFG Scale": 1,
+      "Distilled CFG": 1,
+      Size: 1,
+      Seed: 1,
+      "Denoising strength": 1,
+      "Clip skip": 1,
+      Model: 1,
+      "Model hash": 1,
+      VAE: 1,
+      "VAE hash": 1,
+      Version: 1,
+    };
+    var other = [];
+    Object.keys(data.params).forEach(function (k) {
+      if (used[k] || /lora/i.test(k)) return;
+      other.push([k, data.params[k]]);
+    });
+    if (other.length) root.appendChild(card("Other", kvGrid(other)));
+
+    return root;
+  }
+
+  function hideRawOutputs() {
+    var tab = document.getElementById("tab_pnginfo");
+    if (!tab) return;
+    var html = document.getElementById("pnginfo_html");
+    if (html) html.classList.add("nebula-pnginfo-raw-hidden");
+
+    tab.querySelectorAll("textarea").forEach(function (ta) {
+      if (ta.closest("#" + ROOT_ID)) return;
+      var v = (ta.value || "").trim();
+      if (v && (/Steps:\s*/i.test(v) || /class_type/i.test(v)) && v.length > 20) {
+        var block = ta.closest(".block, .form, .gradio-textbox, [class*='form']") || ta.parentElement;
+        if (block) block.classList.add("nebula-pnginfo-raw-hidden");
+        else ta.classList.add("nebula-pnginfo-raw-hidden");
+      }
+    });
+
+    tab.querySelectorAll(".html-container, .prose, .gradio-html").forEach(function (el) {
+      if (el.id === ROOT_ID || el.closest("#" + ROOT_ID)) return;
+      var v = (el.innerText || "").trim();
+      if (v && (/Steps:\s*/i.test(v) || /Negative prompt:/i.test(v) || /class_type/i.test(v)) && v.length > 20) {
+        el.classList.add("nebula-pnginfo-raw-hidden");
+      }
+    });
+  }
+
+  function clearCardsAndUnhide() {
+    var existing = document.getElementById(ROOT_ID);
+    if (existing) existing.remove();
+    document.querySelectorAll(".nebula-pnginfo-raw-hidden").forEach(function (el) {
+      el.classList.remove("nebula-pnginfo-raw-hidden");
+    });
+    lastFingerprint = "";
+  }
+
+  /** Push converted Forge text into geninfo textarea so Send to txt2img can use it */
+  function syncForgeTextToFields(forgeText) {
+    if (!forgeText) return;
+    var tab = document.getElementById("tab_pnginfo");
+    if (!tab) return;
+    tab.querySelectorAll("textarea").forEach(function (ta) {
+      if (ta.closest("#" + ROOT_ID)) return;
+      var v = (ta.value || "").trim();
+      // Replace comfy JSON dump or empty-ish with forge text
+      if (!v || /class_type/i.test(v) || /CheckpointLoader/i.test(v) || /\{/.test(v.slice(0, 80))) {
+        if (ta.value !== forgeText) {
+          ta.value = forgeText;
+          try {
+            ta.dispatchEvent(new Event("input", { bubbles: true }));
+            ta.dispatchEvent(new Event("change", { bubbles: true }));
+            if (window.updateInput) window.updateInput(ta);
+          } catch (e) {}
+        }
+      }
+    });
+  }
+
+  function apply() {
+    if (applying) return;
+    applyAccentVars();
+
+    if (!featureEnabled()) {
+      clearCardsAndUnhide();
+      return;
+    }
+
+    var text = getGenerationText();
+    var fp = text.slice(0, 2000) + "|" + accentColor() + "|" + titleColor() + "|" + accentBarEnabled();
+    if (fp === lastFingerprint && document.getElementById(ROOT_ID)) return;
+
+    var data = parseInfo(text);
+    var existing = document.getElementById(ROOT_ID);
+
+    var hasMeta =
+      data &&
+      (Object.keys(data.params).length > 0 ||
+        (data.prompt && data.prompt.length > 0) ||
+        (data.negative && data.negative.length > 0) ||
+        (data.loras && data.loras.length > 0));
+    var looksLikeGeninfo =
+      /Steps:\s*\d+/i.test(text) || /Sampler:\s*/i.test(text) || /Seed:\s*/i.test(text);
+
+    if (!data || !hasMeta || (!looksLikeGeninfo && !data.prompt && !(data.loras && data.loras.length))) {
+      if (existing) existing.remove();
+      document.querySelectorAll(".nebula-pnginfo-raw-hidden").forEach(function (el) {
+        el.classList.remove("nebula-pnginfo-raw-hidden");
+      });
+      lastFingerprint = fp;
+      return;
+    }
+    if (!looksLikeGeninfo && !Object.keys(data.params).length) {
+      if (existing) existing.remove();
+      lastFingerprint = fp;
+      return;
+    }
+
+    applying = true;
+    try {
+      lastFingerprint = fp;
+      if (data.forgeText) syncForgeTextToFields(data.forgeText);
+      var cards = buildCards(data);
+      var anchor =
+        document.getElementById("pnginfo_html") ||
+        (document.getElementById("tab_pnginfo") &&
+          document.getElementById("tab_pnginfo").querySelector(".html-container, .prose, .gradio-html"));
+
+      if (existing) existing.replaceWith(cards);
+      else if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(cards, anchor.nextSibling);
+      else {
+        var tab = document.getElementById("tab_pnginfo");
+        if (tab) tab.appendChild(cards);
+      }
+      hideRawOutputs();
+    } finally {
+      setTimeout(function () {
+        applying = false;
+      }, 100);
+    }
+  }
+
+  function scheduleApply() {
+    if (applying) return;
+    clearTimeout(debounceT);
+    debounceT = setTimeout(apply, 200);
+  }
+
+  function boot() {
+    scheduleApply();
+    var tab = document.getElementById("tab_pnginfo");
+    if (!tab || tab.dataset.nebulaPngObs) return;
+    tab.dataset.nebulaPngObs = "1";
+    var obs = new MutationObserver(function (mutations) {
+      if (applying) return;
+      for (var i = 0; i < mutations.length; i++) {
+        var t = mutations[i].target;
+        if (t && t.closest && t.closest("#" + ROOT_ID)) continue;
+        if (t && t.id === ROOT_ID) continue;
+        scheduleApply();
+        return;
+      }
+    });
+    obs.observe(tab, { childList: true, subtree: true, characterData: true });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  try {
+    onUiLoaded(boot);
+  } catch (e) {}
+  try {
+    onUiUpdate(scheduleApply);
+  } catch (e2) {}
+  try {
+    onOptionsChanged(scheduleApply);
+  } catch (e3) {}
+})();
