@@ -2,9 +2,9 @@
 
 # Nebula Theme for Forge Neo
 
-A dark, cyan-accented UI theme and quality-of-life extension for **Stable Diffusion WebUI Forge Neo**.
+A dark, cyan-accented UI theme and quality-of-life extension.
 
-Nebula restyles the interface, adds a LoRA chips system, a minimalist fullscreen viewer, advanced UI brightness controls, adjustable accent colors, optional toggleable features, PNG Info conversion from ComfyUI metadata to Forge specs, and more.
+Overview: Nebula restyles the interface and adds a LoRA chips system, a minimalist fullscreen viewer, advanced UI brightness controls, adjustable accent colors, optional toggleable features, PNG Info conversion from ComfyUI metadata to Forge specs, and more.
 
 ---
 
@@ -20,7 +20,7 @@ Nebula restyles the interface, adds a LoRA chips system, a minimalist fullscreen
 - Strength via **up / down** or by typing (including **negative** weights)
 - Configurable step size (default **0.1**)
 - Optional **hide tags in the prompt field** (chips stay primary; tags are still applied on generate)
-- Chip **text color**, **size scale (%)**, and **vertical offset** are configurable
+- Chip **text color**, **size scale (%)**, and **vertical position** are configurable
 
 ### Brightness controls
 | Control | What it does |
