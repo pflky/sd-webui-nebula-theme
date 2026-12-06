@@ -52,7 +52,7 @@ Optional under-gallery mouseover image brightness strip (☾ / ☀), with toggle
 - PNG Info can read and apply ComfyUI image generation metadata (with some limitations)
 - Custom UI Reload animation
 - Custom gallery image brightness slider
-- **Custom CSS** injection (multi-line) with enable/disable switch
+- Custom CSS injection (multi-line) with enable/disable switch
 
 ---
 
