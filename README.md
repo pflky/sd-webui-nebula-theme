@@ -43,8 +43,6 @@ Optional under-gallery image brightness strip (☾ / ☀), with toggle and verti
 
 ### Settings → Nebula Theme
 
----
-
 <img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/e69ff1be-dad9-43a7-a7c1-d4dce4792fd1" />
 
 ---
