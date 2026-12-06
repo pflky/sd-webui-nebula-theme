@@ -39,7 +39,8 @@ Optional under-gallery image brightness strip (☾ / ☀), with enable toggle an
 
 ### Settings → Nebula Theme
 
-<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/bff258a9-b5c4-4408-b7fc-0d562f1250eb" />
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/e69ff1be-dad9-43a7-a7c1-d4dce4792fd1" />
+
 
 - Enable / configure LoRA chips
 - Accent colors (Generate, hover, glow, slider thumb/track, selected tab, chip text, progress bar, dropdown hover/selected)
