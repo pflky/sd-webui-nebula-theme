@@ -72,18 +72,6 @@ Add any of these keys under **Settings → User interface → Quicksettings list
    <forge-neo>/extensions/sd-webui-nebula-theme/
    ```
 
-   Typical layout:
-
-   ```text
-   sd-webui-nebula-theme/
-   ├── README.md
-   ├── style.css
-   ├── assets/
-   ├── javascript/
-   └── scripts/
-       └── nebula_settings.py
-   ```
-
 4. Start Forge Neo.
 
 ---
