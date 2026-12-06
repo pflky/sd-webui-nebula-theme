@@ -29,7 +29,7 @@ Nebula restyles the interface, adds a LoRA chips system, a minimalist fullscreen
 | **Nebula UI Dynamic Brightness** | Non-linear: darker elements dim less; brighter elements brighten less |
 | **Nebula Image Brightness** | Preview-only brightness adjustment for generated / img2img / PNG Info |
 
-Optional under-gallery image brightness strip (☾ / ☀), with toggle and vertical offset settings.
+Optional under-gallery image brightness strip (☾ / ☀), with toggle and vertical position settings.
 
 ### Fullscreen & minimalism
 - **Minimalist Fullscreen Image Viewer** (on by default) — hides lightbox chrome for a cleaner viewer
