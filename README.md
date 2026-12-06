@@ -38,7 +38,7 @@ Nebula restyles the interface, adds a new visual LoRA handling system, a minimal
 
 <img width="816" height="74" alt="image" src="https://github.com/user-attachments/assets/6f32a4fc-b739-4ea4-8253-fa976c50b74e" />
 
-Optional under-gallery mouseover image brightness strip (☾ / ☀), with toggle and vertical position settings.
+Optional under-gallery mouseover dynamic image brightness strip (☾ / ☀), with toggle and vertical position settings.
 
 <img width="1209" height="32" alt="image" src="https://github.com/user-attachments/assets/9b3cf7d8-402b-440b-9561-8cc2f3c94619" />
 
