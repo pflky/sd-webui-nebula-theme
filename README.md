@@ -95,10 +95,10 @@ Add any of these keys under **Settings → User interface → Quicksettings list
 - With **Hide LoRA tags** enabled, the prompt field stays clean.
 
 ### Custom CSS
-1. Enable **Enable custom CSS**
-2. Paste rules into **Custom CSS**
+1. Enable **Custom CSS**
+2. Paste code into **Custom CSS**
 3. **Apply settings**
-4. Reload UI
+4. **Reload UI**
 
 Custom CSS is injected last so it can override Minimalist Fullscreen and Creator’s touch.
 
