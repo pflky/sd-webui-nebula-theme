@@ -65,7 +65,7 @@ Optional under-gallery mouseover dynamic image brightness strip (☾ / ☀), wit
 
 ### PNG Info layout
 
-<img width="2524" height="1020" alt="image" src="https://github.com/user-attachments/assets/4e302e54-5440-4071-bd82-de0e146642b0" />
+<img width="2528" height="1023" alt="image" src="https://github.com/user-attachments/assets/06256a2d-aba8-4c1b-b9f9-d60d69a668ce" />
 
 - Customizable accent options
 - Toggleable (disabling restores default Forge layout)
