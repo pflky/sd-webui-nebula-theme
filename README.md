@@ -100,8 +100,6 @@ Add any of these keys under **Settings → User interface → Quicksettings list
 3. **Apply settings**
 4. **Reload UI**
 
-Custom CSS is injected last so it can override Minimalist Fullscreen and Creator’s touch.
-
 ---
 
 ## Troubleshooting
