@@ -33,7 +33,7 @@ Nebula restyles the interface, adds a new visual LoRA handling system, a minimal
 | **Nebula UI Dynamic Brightness** | Non-linear: darker elements dim less; brighter elements brighten less |
 | **Nebula Image Brightness** | Preview-only brightness adjustment for generated / img2img / PNG Info |
 
-Optional under-gallery image brightness strip (☾ / ☀), with toggle and vertical position settings.
+Optional under-gallery mouseover image brightness strip (☾ / ☀), with toggle and vertical position settings.
 
 ### Fullscreen & minimalism
 - **Minimalist Fullscreen Image Viewer** (on by default) — hides lightbox buttons and puts the generated image on a black background for a cleaner view
