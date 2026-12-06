@@ -86,8 +86,6 @@ Add any of these keys under **Settings → User interface → Quicksettings list
    ```
 
 4. Start Forge Neo.
-5. Hard-refresh the browser: **Ctrl+F5** (or Ctrl+Shift+R).
-6. Open **Settings → Nebula Theme** and click **Apply settings** after changes.
 
 ---
 
