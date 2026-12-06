@@ -16,7 +16,7 @@ Nebula restyles the interface, adds a new visual LoRA handling system, a minimal
 
 ### Visual theme
 - Deep-space dark surfaces with cyan accents
-- Polished buttons, dropdowns, sliders, tabs, progress bar, context menu, and gallery chrome
+- Polished buttons, dropdowns, sliders, tabs, progress bar, context menu, and gallery
 - Optional layout features
 
 ### LoRA chips
