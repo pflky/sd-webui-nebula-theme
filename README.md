@@ -167,3 +167,5 @@ https://github.com/gutris1/sd-simple-dimension-preset
 
 https://github.com/Panchovix/sd_forge_neo_extra_samplers
 
+https://github.com/pflky/BBox-Studio
+
