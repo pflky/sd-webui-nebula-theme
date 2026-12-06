@@ -26,6 +26,8 @@ Nebula restyles the interface, adds a new visual LoRA handling system, a minimal
 - Optional **hide LoRA tags in the prompt field** (chips stay primary; tags are still applied on generate)
 - Chip **text color**, **size scale (%)**, and **vertical position** are configurable
 
+<img width="374" height="55" alt="image" src="https://github.com/user-attachments/assets/300f3e7a-897a-4680-bbf9-086ae3159c61" />
+
 ### Brightness controls
 | Control | What it does |
 |--------|----------------|
