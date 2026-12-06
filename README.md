@@ -61,7 +61,7 @@ Add any of these keys under **Settings → User interface → Quicksettings list
 
 ## Requirements
 
-- [Forge Neo](https://github.com)
+- [Forge Neo]([https://github.com](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo))
 
 ---
 
