@@ -50,7 +50,7 @@ Optional under-gallery mouseover dynamic image brightness strip (☾ / ☀), wit
 
 ### Settings → Nebula Theme
 
-<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/e69ff1be-dad9-43a7-a7c1-d4dce4792fd1" />
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/e5cd7552-04d6-46fc-b752-3fc3c0ebe048" />
 
 ---
 
