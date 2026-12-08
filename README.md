@@ -113,7 +113,7 @@ Add any of these keys under **Settings → User interface → Quicksettings list
 Alternative installation method:
 
 1. Navigate to Forge Extensions tab → Install from URL
-2. Copy and paste Nebula Theme Github repository link
+2. Copy and paste Nebula Theme Github repository link into the GitHub Repository URL field
 3. Click Install
 
 ---
