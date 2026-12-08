@@ -76,7 +76,7 @@ Optional under-gallery mouseover dynamic image brightness strip (☾ / ☀), wit
 
 <img width="1230" height="87" alt="image" src="https://github.com/user-attachments/assets/c091ade7-0a82-4889-a410-028dee5cf277" />
 
-- New PNG Info Styles display card
+- PNG Info Styles display card
 
 Styles are treated as their own card and no longer shown as part of the prompt (unless the style is not present in styles.csv), allowing the user to get a clean visual separation between base prompt and styles used. 
 
