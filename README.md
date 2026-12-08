@@ -109,6 +109,13 @@ Add any of these keys under **Settings → User interface → Quicksettings list
 
 4. Start Forge Neo
 
+
+Alternative installation method:
+
+1. Navigate to Forge Extensions tab → Install from URL
+2. Copy and paste Nebula Theme Github repository link
+3. Click Install
+
 ---
 
 ## Usage notes
