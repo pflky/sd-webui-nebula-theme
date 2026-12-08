@@ -59,7 +59,9 @@ Optional under-gallery mouseover dynamic image brightness strip (☾ / ☀), wit
 - ComfyUI to Forge image generation PNG Info metadata handling (with some limitations)
 - Custom UI Reload animation
 - Custom gallery image brightness slider
+- Hide Forge footer display
 - Custom CSS injection (multi-line)
+- And more
 
 ---
 
