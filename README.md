@@ -67,8 +67,10 @@ Optional under-gallery mouseover dynamic image brightness strip (☾ / ☀), wit
 
 <img width="2532" height="1179" alt="image" src="https://github.com/user-attachments/assets/bb2ed96b-f7d9-475e-a24c-cc3cda3c70e8" />
 
-- Customizable accent options
-- Toggleable (disabling restores default Forge layout)
+- Customizable accent options (disabled by default)
+- "Send to" buttons kept above generation parameters so they never move
+- Large PNG Info preview size (toggleable)
+- New layout is Toggleable (disabling restores default Forge layout)
 
 <img width="1230" height="87" alt="image" src="https://github.com/user-attachments/assets/c091ade7-0a82-4889-a410-028dee5cf277" />
 
