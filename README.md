@@ -28,8 +28,6 @@ Nebula restyles the interface, adds a new visual LoRA handling system, a minimal
 
 <img width="374" height="55" alt="image" src="https://github.com/user-attachments/assets/300f3e7a-897a-4680-bbf9-086ae3159c61" />
 
-Note: LoRA chips are still a work in progress, and can be disabled if there are any issues. 
-
 ### Brightness controls
 | Control | What it does |
 |--------|----------------|
