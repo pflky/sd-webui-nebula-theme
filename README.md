@@ -72,7 +72,7 @@ Optional under-gallery mouseover dynamic image brightness strip (☾ / ☀), wit
 
 <img width="1230" height="87" alt="image" src="https://github.com/user-attachments/assets/c091ade7-0a82-4889-a410-028dee5cf277" />
 
-- New PNG Info Styles display
+- New PNG Info Styles display card
 
 ---
 
