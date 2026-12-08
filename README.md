@@ -100,7 +100,7 @@ Add any of these keys under **Settings → User interface → Quicksettings list
 ## Installation
 
 1. **Close** the WebUI if it is running
-2. Disable or remove **other theme extensions** to avoid CSS fights
+2. Disable or remove **other theme extensions** to avoid conflicts
 3. Copy the `sd-webui-nebula-theme` folder into your WebUI `extensions` directory:
 
    ```text
