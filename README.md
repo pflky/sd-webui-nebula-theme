@@ -168,7 +168,7 @@ If you experience any bugs, check back later and it will probably be fixed.
 
 ## Credits
 
-Coded with Grok.
+Coded with Grok. Guided by human creativity. 
 
 ---
 
