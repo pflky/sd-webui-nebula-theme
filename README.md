@@ -58,7 +58,7 @@ Under-gallery mouseover dynamic image brightness strip (☾ / ☀), with toggle 
 - Customizable UI accent colors and font sizes
 - ComfyUI to Forge PNG Info metadata handling (with some limitations)
 - Custom UI Reload animation
-- Toggles for customizing various UI elements
+- Toggles for customizing various UI elements in Forge
 - Custom CSS injection (multi-line)
 - And more
 
