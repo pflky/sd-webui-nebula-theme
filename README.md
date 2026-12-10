@@ -50,7 +50,7 @@ Under-gallery mouseover dynamic image brightness strip (☾ / ☀), with toggle 
 
 ### Settings → Nebula Theme
 
-<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/e5cd7552-04d6-46fc-b752-3fc3c0ebe048" />
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/cbec033b-b1df-477a-aef3-08794e244def" />
 
 ---
 
@@ -59,6 +59,7 @@ Under-gallery mouseover dynamic image brightness strip (☾ / ☀), with toggle 
 - ComfyUI to Forge image generation PNG Info metadata handling (with some limitations)
 - Custom UI Reload animation
 - Custom gallery image brightness slider
+- Various sliders for UI element font sizes
 - Toggle for hiding the footer in Forge
 - Custom CSS injection (multi-line)
 - And more
