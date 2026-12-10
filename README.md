@@ -8,7 +8,7 @@ A dark, cyan-accented UI theme and quality-of-life extension.
 
 ## Overview
 
-Nebula restyles the interface, adds a new visual LoRA handling system, a minimalist fullscreen viewer, advanced UI brightness controls, adjustable accent colors, optional toggleable features, a new PNG Info system, and more.
+Nebula restyles the interface, adds a new visual LoRA handling system, a minimalist fullscreen viewer, advanced UI brightness controls, adjustable accent colors, a plethora of optional toggleable customization features, a new PNG Info system, and more.
 
 ---
 
