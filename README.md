@@ -92,7 +92,7 @@ Gallery layout:
 <img width="1220" height="1163" alt="image" src="https://github.com/user-attachments/assets/65a53680-eac6-46ba-aa8f-81c9cd0b5dab" />
 
 - Completely replaces Forge's stock gallery browser
-- Multiple customization options in Nebula Theme settings
+- Multiple customization options in Settings → Nebula Theme
 
 ---
 
