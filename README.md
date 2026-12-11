@@ -83,16 +83,14 @@ Styles are treated as their own card and no longer shown as part of the prompt (
 
 ### Custom gallery browser
 
-New button appears in the top right corner of the gallery when multiple images are generated:
-
-<img width="50" height="50" alt="image" src="https://github.com/user-attachments/assets/77ba485b-d626-44bc-bb8b-7b97e98babc8" />
-
-Gallery layout:
-
 <img width="1220" height="1163" alt="image" src="https://github.com/user-attachments/assets/65a53680-eac6-46ba-aa8f-81c9cd0b5dab" />
 
 - Completely replaces Forge's stock gallery browser
 - Multiple customization options in Settings → Nebula Theme
+
+New gallery browser button appears in the top right corner of the gallery when multiple images are generated:
+
+<img width="50" height="50" alt="image" src="https://github.com/user-attachments/assets/77ba485b-d626-44bc-bb8b-7b97e98babc8" />
 
 ---
 
