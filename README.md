@@ -88,10 +88,7 @@ Styles are treated as their own card and no longer shown as part of the prompt (
 - Completely replaces Forge's stock gallery browser
 - For **batch size 2+** in txt2img / img2img galleries
 - Multiple customization options in Settings → Nebula Theme
-- Options:
-  - **Fit previews to fill cells**
-  - **Scale grid to fit gallery** (cell size fills the gallery area)
-  - **Accent color** for hover on the toggle, cells, and toolbar
+- Options: **Fit previews to fill cells**, **Scale grid to fit gallery**, **Accent color** for hover on the toggle, cells, and toolbar
 
 New gallery browser button appears in the top right corner of the gallery when multiple images are generated:
 
