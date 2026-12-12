@@ -162,10 +162,18 @@ Alternative installation method:
 |------|------|
 | `style.css` | Main theme + baked layout polish |
 | `scripts/nebula_settings.py` | Settings / Quicksettings registration |
+| `scripts/nebula_lora_bridge.py` | LoRA prompt bridge helpers |
+| `scripts/nebula_styles_bridge.py` | Styles bridge helpers |
 | `javascript/nebula_lora_chips.js` | LoRA chip UI + prompt sync |
-| `javascript/nebula_settings_apply.js` | Accents, optional feature CSS, custom CSS |
+| `javascript/nebula_settings_apply.js` | Accents, feature CSS, custom CSS, settings cards |
 | `javascript/nebula_image_brightness.js` | Image / gallery brightness |
 | `javascript/nebula_dynamic_brightness.js` | Dynamic UI brightness |
+| `javascript/nebula_grid_gallery.js` | Batch grid gallery browser |
+| `javascript/nebula_pnginfo.js` | PNG Info cards + Comfy handling |
+| `javascript/nebula_welcome_screen.js` | Welcome animation |
+| `javascript/nebula_reload_screen.js` | Reload UI animation lifecycle |
+| `javascript/nebula_fullscreen_viewer.js` | Fullscreen Viewer Auto |
+| `javascript/nebula_forge_toolbar.js` | Forge toolbar scale / theme |
 | `javascript/nebula_gallery_hide.js` | Hide gallery Download / Clear controls |
 | `javascript/favicon.js` | Favicon helper |
 | `javascript/prompt-bracket-checker.js` | Prompt bracket helper |
