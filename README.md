@@ -90,9 +90,7 @@ Styles are treated as their own card and no longer shown as part of the prompt (
 - Multiple customization options in Settings → Nebula Theme
 - Options: **Fit previews to fill cells**, **Scale grid to fit gallery**, **Accent color** for hover on the toggle, cells, and toolbar
 
-New gallery browser button appears in the top right corner of the gallery when multiple images are generated:
-
-<img width="50" height="50" alt="image" src="https://github.com/user-attachments/assets/77ba485b-d626-44bc-bb8b-7b97e98babc8" />
+New gallery browser button appears in the top right corner of the gallery when multiple images are generated: <img width="50" height="50" alt="image" src="https://github.com/user-attachments/assets/77ba485b-d626-44bc-bb8b-7b97e98babc8" />
 
 ---
 
